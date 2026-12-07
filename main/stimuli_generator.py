@@ -125,7 +125,6 @@ def generate_stimulus(stim_id: str, condition: str,
     target_eid = next(i for i, cid in enumerate(color_ids) if cid == target_color_idx)
 
     elements: List[Element] = []
-    target_assigned = False
     for i, ((x, y), r, cid) in enumerate(zip(positions, radii, color_ids)):
         shape = "triangle" if i == target_eid else rng.choice(C.SHAPES[:2])
         elements.append(Element(
@@ -135,17 +134,6 @@ def generate_stimulus(stim_id: str, condition: str,
             shape=shape,
             is_target=(i == target_eid),
         ))
-
-        color_idx = rng.randrange(n_colors)
-        color = palette[color_idx]
-        shape = rng.choice(C.SHAPES[:2])  # circle / square для дистракторов
-        if not target_assigned and color_idx == target_color_idx:
-            # делаем этот элемент целью
-            shape = "triangle"
-            elements.append(Element(i, x, y, r, color, color_idx, shape, True))
-            target_assigned = True
-        else:
-            elements.append(Element(i, x, y, r, color, color_idx, shape, False))
 
     # Рендер
     img = Image.new("RGB", (C.SCREEN_W, C.SCREEN_H), C.BACKGROUND)
