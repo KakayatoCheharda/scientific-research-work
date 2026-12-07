@@ -144,7 +144,7 @@ def simulate_trial(participant: str, stim: Stimulus,
 
     # 4. Дополнительные сканирования по дистракторам
     # число зависит от плотности (больше элементов -> больше фиксаций)
-    n_scan = 1 + (stim.n_elements // 10)
+    n_scan = 3 + (stim.n_elements // 8)
     prev_x, prev_y = target.x, target.y
     for _ in range(n_scan):
         e = _choose_fixation_target(stim.elements, stim.target_eid,
@@ -155,7 +155,7 @@ def simulate_trial(participant: str, stim: Stimulus,
                           prev_x, prev_y, e.x, e.y,
                           pupil, participant, stim.stim_id, rng)
         # фиксация
-        fd = max(0.08, C.FIX_DUR_BASE + _noise(rng, 0.03))
+        fd = max(0.10, C.FIX_DUR_BASE + _noise(rng, 0.03))
         t = _emit_fixation(samples, t, fd,
                            e.x, e.y, pupil, participant, stim.stim_id, rng)
         prev_x, prev_y = e.x, e.y

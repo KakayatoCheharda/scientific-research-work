@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# PyCharm
+.idea/
+*.iml
+
+# Данные и результаты
+data/
+results/
+stimuli/*.png
+stimuli/stimuli_manifest.json
+
+# Системное
+.DS_Store
+Thumbs.db
+
+# Логи и временные файлы
+*.log
+*.tmp
+diagnose.py
